@@ -1,0 +1,176 @@
+/* ============================================
+   ძირითადი (Global) სტილები
+   ============================================
+   * (უნივერსალური სელექტორი) — ყველა ელემენტს ეხება.
+   ვშლით ბრაუზერის ნაგულისხმევ margin-სა და padding-ს,
+   რომ განლაგება ზუსტად ისე გამოვიდეს, როგორც ჩვენ გვინდა.
+   box-sizing: border-box — padding და border ჩაითვლება
+   ელემენტის სრულ სიგანე-სიმაღლეში (და არ გადააჭარბებს).
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* body-ს ვუთითებთ შრიფტს და ძირითად ფონის ფერს */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+
+/* ============================================
+   ნავიგაციის ზოლი (Navbar)
+   ============================================
+   display: flex — ბავშვი ელემენტები (logo, menu, buttons)
+   განთავსდება ერთ ჰორიზონტალურ ხაზზე.
+
+   justify-content: space-between — ბავშვები გადანაწილდება
+   ისე, რომ პირველი იყოს მარცხნივ, ბოლო — მარჯვნივ,
+   ხოლო შუა ელემენტი თავისთავად აღმოჩნდება შუაში
+   (რადგან მხოლოდ 3 ბავშვია).
+
+   align-items: center — ვერტიკალურად ცენტრში სწორდება.
+*/
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* ლოგოს სურათის ზომა */
+.nav-logo img {
+    height: 40px;
+    width: auto;
+}
+
+
+/* --------- ცენტრალური მენიუ --------- */
+/* ul-ს ვუთიშავთ bullet-ებს (წერტილებს) list-style: none-ით.
+   display: flex — მენიუს პუნქტები ერთ ხაზზე განთავსდება.
+   gap: 30px — პუნქტებს შორის თანაბარი დაშორება.
+*/
+.nav-menu {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+/* მენიუს ლინკები — ვშლით ნაგულისხმევ ხაზგასმას (underline)
+   და ფერს ვცვლით მუქ ნაცრისფერზე.
+   transition — ფერის შეცვლა გლუვად მოხდება hover-ზე.
+*/
+.nav-menu a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+/* hover (მაუსის გადატარებისას) — ფერი იცვლება ლურჯად */
+.nav-menu a:hover {
+    color: #007bff;
+}
+
+
+/* --------- მარჯვენა ღილაკები --------- */
+/* display: flex — ღილაკები გვერდიგვერდ განთავსდება.
+   gap: 10px — ღილაკებს შორის პატარა დაშორება.
+*/
+.nav-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+/* ღილაკების საერთო სტილი — cursor: pointer აჩვენებს, რომ
+   ელემენტი დასაჭერია (ხელის ფორმის კურსორი).
+*/
+.nav-buttons button {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s;
+}
+
+/* შესვლის ღილაკი — გამჭვირვალე ფონით და ლურჯი ჩარჩოთი */
+.btn-login {
+    background-color: transparent;
+    border: 1px solid #007bff !important;
+    color: #007bff;
+}
+
+.btn-login:hover {
+    background-color: #007bff;
+    color: #fff;
+}
+
+/* პროფილის ღილაკი — შევსებული ლურჯი ფონით */
+.btn-profile {
+    background-color: #007bff;
+    color: #fff;
+}
+
+.btn-profile:hover {
+    background-color: #0056b3;
+}
+
+
+/* ============================================
+   მთავარი სექცია (Hero)
+   ============================================
+   display: flex — სურათი და ტექსტი გვერდიგვერდ განთავსდება.
+   align-items: center — ვერტიკალურად შუაში გასწორება.
+   gap: 50px — სურათსა და ტექსტს შორის სივრცე.
+   padding — სექციის შიდა მანძილი კიდეებიდან.
+*/
+.hero {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    padding: 60px 40px;
+    max-width: 1200px;
+    margin: 0 auto; /* სექცია ცენტრში გასწორდება */
+}
+
+/* --------- მარცხენა მხარე: სურათი --------- */
+/* flex: 1 — ნიშნავს, რომ ეს ელემენტი დაიკავებს
+   ხელმისაწვდომი სივრცის თანაბარ წილს მეორე flex: 1-თან.
+   შედეგად სურათი და ტექსტი იქნება დაახლოებით თანაბრები.
+*/
+.hero-image {
+    flex: 1;
+}
+
+/* width: 100% — სურათი ავსებს მშობელი კონტეინერის სიგანეს.
+   height: auto — სიმაღლე ავტომატურად მისადაგდება (პროპორცია).
+   border-radius — კუთხეების მომრგვალება.
+*/
+.hero-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+/* --------- მარჯვენა მხარე: ტექსტი --------- */
+.hero-text {
+    flex: 1;
+}
+
+.hero-text h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    color: #222;
+}
+
+.hero-text p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #666;
+}
